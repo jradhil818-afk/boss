@@ -1,0 +1,97 @@
+:root {
+    --primary: #00ffd0;
+    --secondary: #1e1e2f;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(0, 255, 204, 0.35);
+    --text-light: #f4f4f4;
+    --text-muted: #ccc;
+    --danger: #ff4d4d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 20px;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--primary);
+    text-shadow: 0 0 10px var(--primary);
+    margin-bottom: 8px;
+}
+
+.username {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 24px 18px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text-light);
+    backdrop-filter: blur(12px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 4px 12px rgba(0, 255, 204, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 10px 30px var(--border-glow);
+}
+
+.card img {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 12px;
+}
+
+.card span {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.card.logout {
+    background-color: rgba(255, 77, 77, 0.1);
+    border-color: rgba(255, 77, 77, 0.4);
+}
+
+.card.logout:hover {
+    background-color: rgba(255, 77, 77, 0.2);
+    box-shadow: 0 10px 30px rgba(255, 77, 77, 0.3);
+}
+
+.back-button {
+    margin-top: 40px;
+    padding: 12px 24px;
+    background-color: var(--primary);
+    color: #000;
+    font-weight: bold;
+    border-radius: 10px;
+    text-decoration: none;
+}

@@ -1,0 +1,156 @@
+:root{
+    --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    --dot-size:18px;
+    --dot-color:#ffffff;
+    --radius:55px;
+    --animation-speed:1.4s;
+    --card-width:280px;
+}
+
+/* Body */
+body, html{
+    margin:0;
+    padding:0;
+    min-height:100vh;
+    background:var(--bg-gradient);
+    font-family:'Segoe UI', sans-serif;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.08), transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.05), transparent 40%);
+    animation: moveBg 5s linear infinite alternate;
+    z-index:-1;
+}
+
+@keyframes moveBg{
+    from{ transform:translate(0,0); }
+    to{ transform:translate(-10%, -10%); }
+}
+
+/* ================= LOADER ================= */
+
+.loader {
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width: calc(var(--radius)*2 + var(--dot-size));
+    height: calc(var(--radius)*2 + var(--dot-size));
+}
+
+.dot {
+    position:absolute;
+    width:var(--dot-size);
+    height:var(--dot-size);
+    background:var(--dot-color);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform-origin:center calc(-1 * var(--radius));
+    animation: rotateDots var(--animation-speed) linear infinite;
+}
+
+.dot:nth-child(1){ animation-delay:0s; }
+.dot:nth-child(2){ animation-delay:0.15s; }
+.dot:nth-child(3){ animation-delay:0.3s; }
+.dot:nth-child(4){ animation-delay:0.45s; }
+.dot:nth-child(5){ animation-delay:0.6s; }
+
+@keyframes rotateDots {
+    0% { transform: rotate(0deg) translateY(calc(-1 * var(--radius))) scale(1); opacity:0.6; }
+    50% { transform: rotate(180deg) translateY(calc(-1 * var(--radius))) scale(1.5); opacity:1; }
+    100% { transform: rotate(360deg) translateY(calc(-1 * var(--radius))) scale(1); opacity:0.6; }
+}
+
+.loader.fade-out{
+    opacity:0;
+    transition:opacity 0.6s ease;
+}
+
+/* ================= CARD CONTAINER ================= */
+
+.card-container{
+    display:none;
+    padding:60px 20px;
+    gap:30px;
+    flex-wrap:wrap;
+    justify-content:center;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+/* ================= PROFILE CARD ================= */
+
+.id-card{
+    width:var(--card-width);
+    padding:25px 20px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.08);
+    border-radius:18px;
+    text-align:center;
+    color:#fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transition: all 0.4s ease;
+    border:1px solid rgba(255,255,255,0.15);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+.id-card:hover{
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* Profile Image */
+.id-card img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    border:4px solid rgba(255,255,255,0.6);
+    transition:0.4s ease;
+}
+
+.id-card:hover img{
+    transform: scale(1.1);
+}
+
+/* Text */
+.id-card h2{
+    margin:10px 0;
+    font-size:22px;
+    letter-spacing:1px;
+}
+
+.id-card p{
+    margin:6px 0;
+    font-size:16px;
+    opacity:0.85;
+}
+
+/* Fade Up Animation */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:768px){
+    .id-card{
+        width:90%;
+    }
+}

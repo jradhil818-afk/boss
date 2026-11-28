@@ -1,0 +1,115 @@
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:Inter,Segoe UI,sans-serif;
+background:radial-gradient(circle at top,#0f172a,#020617);
+color:#e5e7eb;
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:40px 15px;
+}
+
+.wrapper{
+width:100%;
+max-width:800px;
+}
+
+h1{
+text-align:center;
+font-size:34px;
+color:#00ffd0;
+text-shadow:0 0 18px #00ffd0;
+margin-bottom:35px;
+}
+
+.panel{
+background:rgba(255,255,255,.06);
+padding:40px;
+border-radius:24px;
+backdrop-filter:blur(14px);
+box-shadow:0 30px 70px rgba(0,0,0,.6);
+}
+
+/* GRID FIX */
+.buttons{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:30px;
+}
+
+/* BUTTON STYLE */
+
+.buttons a{
+text-decoration:none;
+padding:35px 20px;
+border-radius:22px;
+text-align:center;
+font-size:22px;
+font-weight:700;
+color:white;
+transition:.35s;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:120px;
+}
+
+.buttons a span{
+display:block;
+font-size:13px;
+margin-top:6px;
+opacity:.8;
+font-weight:400;
+}
+
+/* CT */
+
+.buttons a:nth-child(1){
+background:linear-gradient(135deg,#00ffd0,#00bfa6);
+box-shadow:0 12px 30px rgba(0,255,208,.4);
+}
+
+/* ME */
+
+.buttons a:nth-child(2){
+background:linear-gradient(135deg,#f472b6,#db2777);
+box-shadow:0 12px 30px rgba(244,114,182,.4);
+}
+
+/* CE */
+
+.buttons a:nth-child(3){
+background:linear-gradient(135deg,#60a5fa,#2563eb);
+box-shadow:0 12px 30px rgba(96,165,250,.4);
+}
+
+/* EE */
+
+.buttons a:nth-child(4){
+background:linear-gradient(135deg,#facc15,#f59e0b);
+box-shadow:0 12px 30px rgba(14, 211, 24, 0.4);
+}
+
+/* Hover Effect */
+
+.buttons a:hover{
+transform:translateY(-8px) scale(1.04);
+}
+
+/* Back Button */
+
+.back{
+display:block;
+text-align:center;
+margin-top:30px;
+color:#00ffd0;
+text-decoration:none;
+font-weight:600;
+}

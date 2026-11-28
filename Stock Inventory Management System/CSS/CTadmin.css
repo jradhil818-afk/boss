@@ -1,0 +1,174 @@
+/* ========================== Root Variables ========================== */
+:root {
+    --bg-color: rgba(255, 255, 255, 0.2);
+    --text-color: #2d3436;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --primary: #0984e3;
+    --danger: #d63031;
+    --border-glass: rgba(255, 255, 255, 0.25);
+}
+
+/* Dark Theme Variables */
+body.dark {
+    --bg-color: rgba(0, 0, 0, 0.35);
+    --text-color: #ecf0f1;
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+/* ========================== Reset & Body ========================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    color: var(--text-color);
+    transition: all 0.4s ease;
+}
+
+/* ========================== Navigation Bar ========================== */
+nav {
+    position: sticky;
+    top: 0;
+    background: var(--bg-color);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--box-shadow);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+nav h2 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* Theme Toggle Button */
+.toggle-theme {
+    background: transparent;
+    border: 2px solid var(--text-color);
+    color: var(--text-color);
+    padding: 6px 14px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.toggle-theme:hover {
+    background: var(--text-color);
+    color: #fff;
+}
+
+/* ========================== Container ========================== */
+.container {
+    max-width: 900px;
+    margin: 60px auto;
+    background: var(--bg-color);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    padding: 40px 30px;
+    box-shadow: var(--box-shadow);
+    text-align: center;
+    border: 1px solid var(--border-glass);
+}
+
+h1 {
+    margin-bottom: 15px;
+    font-size: 28px;
+}
+
+.datetime {
+    margin-bottom: 30px;
+    font-size: 15px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* ========================== Button Grid ========================== */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Glass Button */
+.box-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    background: var(--bg-color);
+    backdrop-filter: blur(15px);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 600;
+    font-size: 16px;
+    box-shadow: var(--box-shadow);
+    transition: all 0.35s ease;
+    border: 1px solid var(--border-glass);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glow Effect */
+.box-btn::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+    top: -100%;
+    left: -100%;
+    transition: 0.6s;
+}
+
+.box-btn:hover::before {
+    top: 100%;
+    left: 100%;
+}
+
+/* Icon */
+.box-btn .icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+/* Hover */
+.box-btn:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Logout Button */
+.logout {
+    background: linear-gradient(135deg, #ff6a6a, #d63031) !important;
+    color: #fff !important;
+}
+
+.logout:hover {
+    box-shadow: 0 8px 25px rgba(255, 0, 0, 0.4);
+}
+
+/* ========================== Mobile ========================== */
+@media (max-width: 600px) {
+    .container {
+        margin: 20px;
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}

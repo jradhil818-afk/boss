@@ -1,0 +1,145 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, Arial, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+padding:30px;
+text-align:center;
+}
+
+/* TITLE */
+
+h2{
+margin-bottom:20px;
+color:#2c3e50;
+letter-spacing:1px;
+}
+
+/* TOP BUTTON */
+
+.top-btn{
+margin-bottom:25px;
+}
+
+button{
+padding:10px 20px;
+background:#2c3e50;
+color:white;
+border:none;
+border-radius:6px;
+font-size:14px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1a252f;
+}
+
+/* LAB LAYOUT */
+
+.lab{
+display:flex;
+justify-content:center;
+align-items:flex-start;
+gap:50px;
+margin-top:20px;
+}
+
+/* SECTION TITLE */
+
+h3{
+margin:15px 0;
+color:#34495e;
+}
+
+/* EQUIPMENT GRID */
+
+.section{
+display:grid;
+grid-template-columns:repeat(3,160px);
+gap:15px;
+justify-content:center;
+margin-bottom:25px;
+}
+
+/* MACHINE BOX */
+
+.machine{
+background:#3498db;
+color:white;
+padding:18px;
+border-radius:8px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+box-shadow:0 3px 6px rgba(0,0,0,0.15);
+}
+
+.machine:hover{
+background:#2980b9;
+transform:scale(1.05);
+}
+
+/* TEACHER DESK */
+
+.teacher{
+background:#e67e22;
+color:white;
+padding:40px;
+border-radius:8px;
+font-weight:bold;
+font-size:16px;
+width:200px;
+height:120px;
+display:flex;
+align-items:center;
+justify-content:center;
+box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+/* RESPONSIVE */
+
+@media (max-width:900px){
+
+.lab{
+flex-direction:column;
+align-items:center;
+}
+
+.section{
+grid-template-columns:repeat(2,160px);
+}
+
+.teacher{
+margin:20px 0;
+}
+
+}
+.logout-btn{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg,#ff6b6b,#e03131);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+}
+
+/* Hover */
+.logout-btn:hover{
+    background: linear-gradient(135deg,#ff8787,#fa5252);
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255,107,107,0.6);
+}
